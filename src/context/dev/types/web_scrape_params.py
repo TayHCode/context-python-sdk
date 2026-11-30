@@ -580,10 +580,13 @@ class SharedParamsCustomProxy(TypedDict, total=False):
     """Public hostname or IPv4 address of the proxy, without protocol or port."""
 
     port: Required[int]
+    """Port the proxy listens on, from 1 to 65535."""
 
     password: str
+    """Password for proxy authentication, if it needs one."""
 
     username: str
+    """Username for proxy authentication, if it needs one."""
 
 
 class SharedParamsParsersPdf(TypedDict, total=False):

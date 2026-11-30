@@ -681,10 +681,13 @@ class InputScrapeDataBatchUnifiedScrapeDataSharedParamsCustomProxy(TypedDict, to
     """Public hostname or IPv4 address of the proxy, without protocol or port."""
 
     port: Required[int]
+    """Port the proxy listens on, from 1 to 65535."""
 
     password: str
+    """Password for proxy authentication, if it needs one."""
 
     username: str
+    """Username for proxy authentication, if it needs one."""
 
 
 class InputScrapeDataBatchUnifiedScrapeDataSharedParamsParsersPdf(TypedDict, total=False):
@@ -2332,10 +2335,13 @@ class InputCrawlDataBatchUnifiedCrawlDataSharedParamsCustomProxy(TypedDict, tota
     """Public hostname or IPv4 address of the proxy, without protocol or port."""
 
     port: Required[int]
+    """Port the proxy listens on, from 1 to 65535."""
 
     password: str
+    """Password for proxy authentication, if it needs one."""
 
     username: str
+    """Username for proxy authentication, if it needs one."""
 
 
 class InputCrawlDataBatchUnifiedCrawlDataSharedParamsParsersPdf(TypedDict, total=False):
