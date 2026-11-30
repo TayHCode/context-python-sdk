@@ -340,6 +340,12 @@ class TestBatch:
                             }
                         ],
                         "country": "US",
+                        "custom_proxy": {
+                            "host": "host",
+                            "port": 1,
+                            "password": "x",
+                            "username": "x",
+                        },
                         "dismiss_cookies": True,
                         "dismiss_popups": True,
                         "exclude_selectors": ["P"],
@@ -752,6 +758,12 @@ class TestAsyncBatch:
                             }
                         ],
                         "country": "US",
+                        "custom_proxy": {
+                            "host": "host",
+                            "port": 1,
+                            "password": "x",
+                            "username": "x",
+                        },
                         "dismiss_cookies": True,
                         "dismiss_popups": True,
                         "exclude_selectors": ["P"],

@@ -31,6 +31,7 @@ __all__ = [
     "SharedParamsActionScroll",
     "SharedParamsActionWait",
     "SharedParamsActionWaitFor",
+    "SharedParamsCustomProxy",
     "SharedParamsParsers",
     "SharedParamsParsersPdf",
     "SharedParamsProfile",
@@ -569,6 +570,22 @@ SharedParamsAction: TypeAlias = Union[
 ]
 
 
+class SharedParamsCustomProxy(TypedDict, total=False):
+    """Your own HTTP proxy.
+
+    The page is fetched only through it and skips the cache. Not supported in batches, and cannot be combined with `country`, `profile`, `productParams.dedupeImages`, or prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
+    """
+
+    host: Required[str]
+    """Public hostname or IPv4 address of the proxy, without protocol or port."""
+
+    port: Required[int]
+
+    password: str
+
+    username: str
+
+
 class SharedParamsParsersPdf(TypedDict, total=False):
     """Page range, OCR, and page markers for PDFs."""
 
@@ -646,6 +663,15 @@ class SharedParams(TypedDict, total=False):
     """Country to fetch from, as an ISO 3166-1 alpha-2 code such as `US`.
 
     Case-insensitive.
+    """
+
+    custom_proxy: Annotated[SharedParamsCustomProxy, PropertyInfo(alias="customProxy")]
+    """Your own HTTP proxy.
+
+    The page is fetched only through it and skips the cache. Not supported in
+    batches, and cannot be combined with `country`, `profile`,
+    `productParams.dedupeImages`, or prebuilt parsers other than `emails`,
+    `phone-numbers`, and `links`.
     """
 
     dismiss_cookies: Annotated[bool, PropertyInfo(alias="dismissCookies")]
