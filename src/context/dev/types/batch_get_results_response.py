@@ -604,7 +604,10 @@ class DataOkResult(BaseModel):
     """Screenshot as a base64 image data URL."""
 
     url: str
-    """Final URL after redirects and browser actions."""
+    """Final URL after redirects and browser actions.
+
+    When the site blocks the request, the URL the request reached before the block.
+    """
 
     is_partial: Optional[Literal[True]] = FieldInfo(alias="isPartial", default=None)
     """
@@ -1195,7 +1198,10 @@ class DataErrorResult(BaseModel):
     """Screenshot as a base64 image data URL."""
 
     url: str
-    """Final URL after redirects and browser actions."""
+    """Final URL after redirects and browser actions.
+
+    When the site blocks the request, the URL the request reached before the block.
+    """
 
     is_partial: Optional[Literal[True]] = FieldInfo(alias="isPartial", default=None)
     """
