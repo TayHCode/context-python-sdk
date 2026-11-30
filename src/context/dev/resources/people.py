@@ -2,14 +2,14 @@
 
 from __future__ import annotations
 
-from typing import Iterable
-from typing_extensions import Literal
+from typing import List, Iterable
+from typing_extensions import Literal, overload
 
 import httpx
 
 from ..types import person_enrich_params, person_search_params
 from .._types import Body, Omit, Query, Headers, NotGiven, SequenceNotStr, omit, not_given
-from .._utils import maybe_transform, async_maybe_transform
+from .._utils import required_args, maybe_transform, async_maybe_transform
 from .._compat import cached_property
 from .._resource import SyncAPIResource, AsyncAPIResource
 from .._response import (
@@ -129,14 +129,16 @@ class PeopleResource(SyncAPIResource):
             cast_to=PersonEnrichResponse,
         )
 
+    @overload
     def search(
         self,
         *,
         query: str,
         cursor: str | Omit = omit,
-        filters: person_search_params.Filters | Omit = omit,
+        filters: person_search_params.SemanticFilters | Omit = omit,
         mode: Literal["fast", "ultra"] | Omit = omit,
         tags: SequenceNotStr[str] | Omit = omit,
+        type: Literal["semantic"] | Omit = omit,
         zdr: Literal["enabled", "disabled"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -147,9 +149,11 @@ class PeopleResource(SyncAPIResource):
     ) -> PersonSearchResponse:
         """
         Find people from a plain-language description, such as
-        `VPs of sales at solar companies in California`. Each result includes the
-        current role and employer, location, years of experience, skills, schools, and
-        public profile URLs. Pages with no matches are free.
+        `VPs of sales at solar companies in California` (`semantic`, the default), or
+        from exact filters such as titles, location and years of experience
+        (`explicit`). Each result includes the current role and employer, location,
+        years of experience, skills, schools, and public profile URLs. Pages with no
+        matches are free.
 
         Args:
           query: Plain-language description of the people to find. Up to 500 characters in `fast`
@@ -168,6 +172,8 @@ class PeopleResource(SyncAPIResource):
           tags: Labels for this request. Filter usage and request logs by them in the dashboard
               or with `GET /org/logs`.
 
+          type: Search from a plain-language description.
+
           zdr: `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless
               your organization has ZDR.
 
@@ -179,6 +185,200 @@ class PeopleResource(SyncAPIResource):
 
           timeout: Override the client-level default timeout for this request, in seconds
         """
+        ...
+
+    @overload
+    def search(
+        self,
+        *,
+        type: Literal["explicit"],
+        cities: SequenceNotStr[str] | Omit = omit,
+        company_domains: SequenceNotStr[str] | Omit = omit,
+        countries: SequenceNotStr[str] | Omit = omit,
+        cursor: str | Omit = omit,
+        excluded_company_domains: SequenceNotStr[str] | Omit = omit,
+        functions: List[
+            Literal[
+                "accounting",
+                "administrative",
+                "advertising",
+                "analyst",
+                "art_creative",
+                "business_development",
+                "consulting",
+                "customer_service",
+                "design",
+                "distribution",
+                "education",
+                "engineering",
+                "finance",
+                "general_business",
+                "health_care_provider",
+                "human_resources",
+                "information_technology",
+                "legal",
+                "management",
+                "manufacturing",
+                "marketing",
+                "other",
+                "product_management",
+                "production",
+                "project_management",
+                "public_relations",
+                "purchasing",
+                "quality_assurance",
+                "research",
+                "sales",
+                "science",
+                "strategy_planning",
+                "supply_chain",
+                "training",
+                "writing_editing",
+            ]
+        ]
+        | Omit = omit,
+        regions: SequenceNotStr[str] | Omit = omit,
+        seniorities: List[
+            Literal["internship", "entry_level", "associate", "mid_senior_level", "director", "executive"]
+        ]
+        | Omit = omit,
+        skills: SequenceNotStr[str] | Omit = omit,
+        tags: SequenceNotStr[str] | Omit = omit,
+        titles: SequenceNotStr[str] | Omit = omit,
+        years_of_experience_max: int | Omit = omit,
+        years_of_experience_min: int | Omit = omit,
+        zdr: Literal["enabled", "disabled"] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> PersonSearchResponse:
+        """
+        Find people from a plain-language description, such as
+        `VPs of sales at solar companies in California` (`semantic`, the default), or
+        from exact filters such as titles, location and years of experience
+        (`explicit`). Each result includes the current role and employer, location,
+        years of experience, skills, schools, and public profile URLs. Pages with no
+        matches are free.
+
+        Args:
+          type: Search with exact filters. Every result matches all of them.
+
+          cities: Cities people live in.
+
+          company_domains: Website domains of current employers to include, such as `stripe.com`.
+
+          countries: Countries people live in, as ISO 3166-1 alpha-2 codes such as `US`.
+
+          cursor: Cursor from the previous page's `next_cursor`. Omit for the first page. Send the
+              same filters with it.
+
+          excluded_company_domains: Website domains of current employers to exclude.
+
+          functions: Job functions of the current role.
+
+          regions: States or provinces people live in, by full name, such as `California`.
+
+          seniorities: Seniority levels of the current role.
+
+          skills: Skills listed on the profile; any one matches.
+
+          tags: Labels for this request. Filter usage and request logs by them in the dashboard
+              or with `GET /org/logs`.
+
+          titles: Current job titles; a title matches when it contains every word of any one entry
+              (`vp sales` matches `VP of Sales, EMEA`).
+
+          years_of_experience_max: Maximum years of professional experience.
+
+          years_of_experience_min: Minimum years of professional experience.
+
+          zdr: `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless
+              your organization has ZDR.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        ...
+
+    @required_args(["query"], ["type"])
+    def search(
+        self,
+        *,
+        query: str | Omit = omit,
+        cursor: str | Omit = omit,
+        filters: person_search_params.SemanticFilters | Omit = omit,
+        mode: Literal["fast", "ultra"] | Omit = omit,
+        tags: SequenceNotStr[str] | Omit = omit,
+        type: Literal["semantic"] | Literal["explicit"] | Omit = omit,
+        zdr: Literal["enabled", "disabled"] | Omit = omit,
+        cities: SequenceNotStr[str] | Omit = omit,
+        company_domains: SequenceNotStr[str] | Omit = omit,
+        countries: SequenceNotStr[str] | Omit = omit,
+        excluded_company_domains: SequenceNotStr[str] | Omit = omit,
+        functions: List[
+            Literal[
+                "accounting",
+                "administrative",
+                "advertising",
+                "analyst",
+                "art_creative",
+                "business_development",
+                "consulting",
+                "customer_service",
+                "design",
+                "distribution",
+                "education",
+                "engineering",
+                "finance",
+                "general_business",
+                "health_care_provider",
+                "human_resources",
+                "information_technology",
+                "legal",
+                "management",
+                "manufacturing",
+                "marketing",
+                "other",
+                "product_management",
+                "production",
+                "project_management",
+                "public_relations",
+                "purchasing",
+                "quality_assurance",
+                "research",
+                "sales",
+                "science",
+                "strategy_planning",
+                "supply_chain",
+                "training",
+                "writing_editing",
+            ]
+        ]
+        | Omit = omit,
+        regions: SequenceNotStr[str] | Omit = omit,
+        seniorities: List[
+            Literal["internship", "entry_level", "associate", "mid_senior_level", "director", "executive"]
+        ]
+        | Omit = omit,
+        skills: SequenceNotStr[str] | Omit = omit,
+        titles: SequenceNotStr[str] | Omit = omit,
+        years_of_experience_max: int | Omit = omit,
+        years_of_experience_min: int | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> PersonSearchResponse:
         return self._post(
             "/people/search",
             body=maybe_transform(
@@ -188,7 +388,19 @@ class PeopleResource(SyncAPIResource):
                     "filters": filters,
                     "mode": mode,
                     "tags": tags,
+                    "type": type,
                     "zdr": zdr,
+                    "cities": cities,
+                    "company_domains": company_domains,
+                    "countries": countries,
+                    "excluded_company_domains": excluded_company_domains,
+                    "functions": functions,
+                    "regions": regions,
+                    "seniorities": seniorities,
+                    "skills": skills,
+                    "titles": titles,
+                    "years_of_experience_max": years_of_experience_max,
+                    "years_of_experience_min": years_of_experience_min,
                 },
                 person_search_params.PersonSearchParams,
             ),
@@ -303,14 +515,16 @@ class AsyncPeopleResource(AsyncAPIResource):
             cast_to=PersonEnrichResponse,
         )
 
+    @overload
     async def search(
         self,
         *,
         query: str,
         cursor: str | Omit = omit,
-        filters: person_search_params.Filters | Omit = omit,
+        filters: person_search_params.SemanticFilters | Omit = omit,
         mode: Literal["fast", "ultra"] | Omit = omit,
         tags: SequenceNotStr[str] | Omit = omit,
+        type: Literal["semantic"] | Omit = omit,
         zdr: Literal["enabled", "disabled"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -321,9 +535,11 @@ class AsyncPeopleResource(AsyncAPIResource):
     ) -> PersonSearchResponse:
         """
         Find people from a plain-language description, such as
-        `VPs of sales at solar companies in California`. Each result includes the
-        current role and employer, location, years of experience, skills, schools, and
-        public profile URLs. Pages with no matches are free.
+        `VPs of sales at solar companies in California` (`semantic`, the default), or
+        from exact filters such as titles, location and years of experience
+        (`explicit`). Each result includes the current role and employer, location,
+        years of experience, skills, schools, and public profile URLs. Pages with no
+        matches are free.
 
         Args:
           query: Plain-language description of the people to find. Up to 500 characters in `fast`
@@ -342,6 +558,8 @@ class AsyncPeopleResource(AsyncAPIResource):
           tags: Labels for this request. Filter usage and request logs by them in the dashboard
               or with `GET /org/logs`.
 
+          type: Search from a plain-language description.
+
           zdr: `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless
               your organization has ZDR.
 
@@ -353,6 +571,200 @@ class AsyncPeopleResource(AsyncAPIResource):
 
           timeout: Override the client-level default timeout for this request, in seconds
         """
+        ...
+
+    @overload
+    async def search(
+        self,
+        *,
+        type: Literal["explicit"],
+        cities: SequenceNotStr[str] | Omit = omit,
+        company_domains: SequenceNotStr[str] | Omit = omit,
+        countries: SequenceNotStr[str] | Omit = omit,
+        cursor: str | Omit = omit,
+        excluded_company_domains: SequenceNotStr[str] | Omit = omit,
+        functions: List[
+            Literal[
+                "accounting",
+                "administrative",
+                "advertising",
+                "analyst",
+                "art_creative",
+                "business_development",
+                "consulting",
+                "customer_service",
+                "design",
+                "distribution",
+                "education",
+                "engineering",
+                "finance",
+                "general_business",
+                "health_care_provider",
+                "human_resources",
+                "information_technology",
+                "legal",
+                "management",
+                "manufacturing",
+                "marketing",
+                "other",
+                "product_management",
+                "production",
+                "project_management",
+                "public_relations",
+                "purchasing",
+                "quality_assurance",
+                "research",
+                "sales",
+                "science",
+                "strategy_planning",
+                "supply_chain",
+                "training",
+                "writing_editing",
+            ]
+        ]
+        | Omit = omit,
+        regions: SequenceNotStr[str] | Omit = omit,
+        seniorities: List[
+            Literal["internship", "entry_level", "associate", "mid_senior_level", "director", "executive"]
+        ]
+        | Omit = omit,
+        skills: SequenceNotStr[str] | Omit = omit,
+        tags: SequenceNotStr[str] | Omit = omit,
+        titles: SequenceNotStr[str] | Omit = omit,
+        years_of_experience_max: int | Omit = omit,
+        years_of_experience_min: int | Omit = omit,
+        zdr: Literal["enabled", "disabled"] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> PersonSearchResponse:
+        """
+        Find people from a plain-language description, such as
+        `VPs of sales at solar companies in California` (`semantic`, the default), or
+        from exact filters such as titles, location and years of experience
+        (`explicit`). Each result includes the current role and employer, location,
+        years of experience, skills, schools, and public profile URLs. Pages with no
+        matches are free.
+
+        Args:
+          type: Search with exact filters. Every result matches all of them.
+
+          cities: Cities people live in.
+
+          company_domains: Website domains of current employers to include, such as `stripe.com`.
+
+          countries: Countries people live in, as ISO 3166-1 alpha-2 codes such as `US`.
+
+          cursor: Cursor from the previous page's `next_cursor`. Omit for the first page. Send the
+              same filters with it.
+
+          excluded_company_domains: Website domains of current employers to exclude.
+
+          functions: Job functions of the current role.
+
+          regions: States or provinces people live in, by full name, such as `California`.
+
+          seniorities: Seniority levels of the current role.
+
+          skills: Skills listed on the profile; any one matches.
+
+          tags: Labels for this request. Filter usage and request logs by them in the dashboard
+              or with `GET /org/logs`.
+
+          titles: Current job titles; a title matches when it contains every word of any one entry
+              (`vp sales` matches `VP of Sales, EMEA`).
+
+          years_of_experience_max: Maximum years of professional experience.
+
+          years_of_experience_min: Minimum years of professional experience.
+
+          zdr: `enabled` turns on zero data retention. Returns 403 `ZDR_NOT_ENABLED` unless
+              your organization has ZDR.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        ...
+
+    @required_args(["query"], ["type"])
+    async def search(
+        self,
+        *,
+        query: str | Omit = omit,
+        cursor: str | Omit = omit,
+        filters: person_search_params.SemanticFilters | Omit = omit,
+        mode: Literal["fast", "ultra"] | Omit = omit,
+        tags: SequenceNotStr[str] | Omit = omit,
+        type: Literal["semantic"] | Literal["explicit"] | Omit = omit,
+        zdr: Literal["enabled", "disabled"] | Omit = omit,
+        cities: SequenceNotStr[str] | Omit = omit,
+        company_domains: SequenceNotStr[str] | Omit = omit,
+        countries: SequenceNotStr[str] | Omit = omit,
+        excluded_company_domains: SequenceNotStr[str] | Omit = omit,
+        functions: List[
+            Literal[
+                "accounting",
+                "administrative",
+                "advertising",
+                "analyst",
+                "art_creative",
+                "business_development",
+                "consulting",
+                "customer_service",
+                "design",
+                "distribution",
+                "education",
+                "engineering",
+                "finance",
+                "general_business",
+                "health_care_provider",
+                "human_resources",
+                "information_technology",
+                "legal",
+                "management",
+                "manufacturing",
+                "marketing",
+                "other",
+                "product_management",
+                "production",
+                "project_management",
+                "public_relations",
+                "purchasing",
+                "quality_assurance",
+                "research",
+                "sales",
+                "science",
+                "strategy_planning",
+                "supply_chain",
+                "training",
+                "writing_editing",
+            ]
+        ]
+        | Omit = omit,
+        regions: SequenceNotStr[str] | Omit = omit,
+        seniorities: List[
+            Literal["internship", "entry_level", "associate", "mid_senior_level", "director", "executive"]
+        ]
+        | Omit = omit,
+        skills: SequenceNotStr[str] | Omit = omit,
+        titles: SequenceNotStr[str] | Omit = omit,
+        years_of_experience_max: int | Omit = omit,
+        years_of_experience_min: int | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> PersonSearchResponse:
         return await self._post(
             "/people/search",
             body=await async_maybe_transform(
@@ -362,7 +774,19 @@ class AsyncPeopleResource(AsyncAPIResource):
                     "filters": filters,
                     "mode": mode,
                     "tags": tags,
+                    "type": type,
                     "zdr": zdr,
+                    "cities": cities,
+                    "company_domains": company_domains,
+                    "countries": countries,
+                    "excluded_company_domains": excluded_company_domains,
+                    "functions": functions,
+                    "regions": regions,
+                    "seniorities": seniorities,
+                    "skills": skills,
+                    "titles": titles,
+                    "years_of_experience_max": years_of_experience_max,
+                    "years_of_experience_min": years_of_experience_min,
                 },
                 person_search_params.PersonSearchParams,
             ),

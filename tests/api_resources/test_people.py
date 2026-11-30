@@ -86,7 +86,7 @@ class TestPeople:
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
-    def test_method_search(self, client: ContextDev) -> None:
+    def test_method_search_overload_1(self, client: ContextDev) -> None:
         person = client.people.search(
             query="VPs of sales at solar companies in California",
         )
@@ -94,7 +94,7 @@ class TestPeople:
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
-    def test_method_search_with_all_params(self, client: ContextDev) -> None:
+    def test_method_search_with_all_params_overload_1(self, client: ContextDev) -> None:
         person = client.people.search(
             query="VPs of sales at solar companies in California",
             cursor="cursor",
@@ -105,13 +105,14 @@ class TestPeople:
             },
             mode="fast",
             tags=["production", "team-alpha"],
+            type="semantic",
             zdr="enabled",
         )
         assert_matches_type(PersonSearchResponse, person, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
-    def test_raw_response_search(self, client: ContextDev) -> None:
+    def test_raw_response_search_overload_1(self, client: ContextDev) -> None:
         response = client.people.with_raw_response.search(
             query="VPs of sales at solar companies in California",
         )
@@ -123,9 +124,65 @@ class TestPeople:
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
-    def test_streaming_response_search(self, client: ContextDev) -> None:
+    def test_streaming_response_search_overload_1(self, client: ContextDev) -> None:
         with client.people.with_streaming_response.search(
             query="VPs of sales at solar companies in California",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            person = response.parse()
+            assert_matches_type(PersonSearchResponse, person, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_search_overload_2(self, client: ContextDev) -> None:
+        person = client.people.search(
+            type="explicit",
+        )
+        assert_matches_type(PersonSearchResponse, person, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_method_search_with_all_params_overload_2(self, client: ContextDev) -> None:
+        person = client.people.search(
+            type="explicit",
+            cities=["x"],
+            company_domains=["string"],
+            countries=["US", "CA"],
+            cursor="cursor",
+            excluded_company_domains=["string"],
+            functions=["accounting"],
+            regions=["x"],
+            seniorities=["internship"],
+            skills=["x"],
+            tags=["production", "team-alpha"],
+            titles=["speech therapist", "speech language pathologist"],
+            years_of_experience_max=0,
+            years_of_experience_min=3,
+            zdr="enabled",
+        )
+        assert_matches_type(PersonSearchResponse, person, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_raw_response_search_overload_2(self, client: ContextDev) -> None:
+        response = client.people.with_raw_response.search(
+            type="explicit",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        person = response.parse()
+        assert_matches_type(PersonSearchResponse, person, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    def test_streaming_response_search_overload_2(self, client: ContextDev) -> None:
+        with client.people.with_streaming_response.search(
+            type="explicit",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -210,7 +267,7 @@ class TestAsyncPeople:
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
-    async def test_method_search(self, async_client: AsyncContextDev) -> None:
+    async def test_method_search_overload_1(self, async_client: AsyncContextDev) -> None:
         person = await async_client.people.search(
             query="VPs of sales at solar companies in California",
         )
@@ -218,7 +275,7 @@ class TestAsyncPeople:
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
-    async def test_method_search_with_all_params(self, async_client: AsyncContextDev) -> None:
+    async def test_method_search_with_all_params_overload_1(self, async_client: AsyncContextDev) -> None:
         person = await async_client.people.search(
             query="VPs of sales at solar companies in California",
             cursor="cursor",
@@ -229,13 +286,14 @@ class TestAsyncPeople:
             },
             mode="fast",
             tags=["production", "team-alpha"],
+            type="semantic",
             zdr="enabled",
         )
         assert_matches_type(PersonSearchResponse, person, path=["response"])
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
-    async def test_raw_response_search(self, async_client: AsyncContextDev) -> None:
+    async def test_raw_response_search_overload_1(self, async_client: AsyncContextDev) -> None:
         response = await async_client.people.with_raw_response.search(
             query="VPs of sales at solar companies in California",
         )
@@ -247,9 +305,65 @@ class TestAsyncPeople:
 
     @pytest.mark.skip(reason="Mock server tests are disabled")
     @parametrize
-    async def test_streaming_response_search(self, async_client: AsyncContextDev) -> None:
+    async def test_streaming_response_search_overload_1(self, async_client: AsyncContextDev) -> None:
         async with async_client.people.with_streaming_response.search(
             query="VPs of sales at solar companies in California",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            person = await response.parse()
+            assert_matches_type(PersonSearchResponse, person, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_search_overload_2(self, async_client: AsyncContextDev) -> None:
+        person = await async_client.people.search(
+            type="explicit",
+        )
+        assert_matches_type(PersonSearchResponse, person, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_method_search_with_all_params_overload_2(self, async_client: AsyncContextDev) -> None:
+        person = await async_client.people.search(
+            type="explicit",
+            cities=["x"],
+            company_domains=["string"],
+            countries=["US", "CA"],
+            cursor="cursor",
+            excluded_company_domains=["string"],
+            functions=["accounting"],
+            regions=["x"],
+            seniorities=["internship"],
+            skills=["x"],
+            tags=["production", "team-alpha"],
+            titles=["speech therapist", "speech language pathologist"],
+            years_of_experience_max=0,
+            years_of_experience_min=3,
+            zdr="enabled",
+        )
+        assert_matches_type(PersonSearchResponse, person, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_raw_response_search_overload_2(self, async_client: AsyncContextDev) -> None:
+        response = await async_client.people.with_raw_response.search(
+            type="explicit",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        person = await response.parse()
+        assert_matches_type(PersonSearchResponse, person, path=["response"])
+
+    @pytest.mark.skip(reason="Mock server tests are disabled")
+    @parametrize
+    async def test_streaming_response_search_overload_2(self, async_client: AsyncContextDev) -> None:
+        async with async_client.people.with_streaming_response.search(
+            type="explicit",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
