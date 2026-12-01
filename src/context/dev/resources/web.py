@@ -284,6 +284,7 @@ class WebResource(SyncAPIResource):
         self,
         *,
         domain: str,
+        custom_proxy: web_map_urls_params.CustomProxy | Omit = omit,
         exclude_url_regex: str | Omit = omit,
         headers: Dict[str, str] | Omit = omit,
         include_subdomains: bool | Omit = omit,
@@ -309,6 +310,8 @@ class WebResource(SyncAPIResource):
 
         Args:
           domain: Domain to map, such as `stripe.com`.
+
+          custom_proxy: Your own HTTP proxy. The site is fetched only through it and skips the cache.
 
           exclude_url_regex: Leave out URLs matching this regex, even when they match `urlRegex`.
 
@@ -355,6 +358,7 @@ class WebResource(SyncAPIResource):
                 query=maybe_transform(
                     {
                         "domain": domain,
+                        "custom_proxy": custom_proxy,
                         "exclude_url_regex": exclude_url_regex,
                         "headers": headers,
                         "include_subdomains": include_subdomains,
@@ -1434,6 +1438,7 @@ class WebResource(SyncAPIResource):
             "zw",
         ]
         | Omit = omit,
+        custom_proxy: web_web_crawl_md_params.CustomProxy | Omit = omit,
         exclude_selectors: Optional[SequenceNotStr[str]] | Omit = omit,
         exclude_url_regex: str | Omit = omit,
         follow_subdomains: bool | Omit = omit,
@@ -1472,6 +1477,9 @@ class WebResource(SyncAPIResource):
           url: Start URL, including `http://` or `https://`.
 
           country: Country to fetch from, as an ISO 3166-1 alpha-2 code.
+
+          custom_proxy: Your own HTTP proxy. Pages are fetched only through it and skip the cache.
+              Cannot be combined with `country`.
 
           exclude_selectors: Remove elements matching these CSS selectors. Overrides `includeSelectors`.
 
@@ -1548,6 +1556,7 @@ class WebResource(SyncAPIResource):
                 {
                     "url": url,
                     "country": country,
+                    "custom_proxy": custom_proxy,
                     "exclude_selectors": exclude_selectors,
                     "exclude_url_regex": exclude_url_regex,
                     "follow_subdomains": follow_subdomains,
@@ -1824,6 +1833,7 @@ class AsyncWebResource(AsyncAPIResource):
         self,
         *,
         domain: str,
+        custom_proxy: web_map_urls_params.CustomProxy | Omit = omit,
         exclude_url_regex: str | Omit = omit,
         headers: Dict[str, str] | Omit = omit,
         include_subdomains: bool | Omit = omit,
@@ -1849,6 +1859,8 @@ class AsyncWebResource(AsyncAPIResource):
 
         Args:
           domain: Domain to map, such as `stripe.com`.
+
+          custom_proxy: Your own HTTP proxy. The site is fetched only through it and skips the cache.
 
           exclude_url_regex: Leave out URLs matching this regex, even when they match `urlRegex`.
 
@@ -1895,6 +1907,7 @@ class AsyncWebResource(AsyncAPIResource):
                 query=await async_maybe_transform(
                     {
                         "domain": domain,
+                        "custom_proxy": custom_proxy,
                         "exclude_url_regex": exclude_url_regex,
                         "headers": headers,
                         "include_subdomains": include_subdomains,
@@ -2974,6 +2987,7 @@ class AsyncWebResource(AsyncAPIResource):
             "zw",
         ]
         | Omit = omit,
+        custom_proxy: web_web_crawl_md_params.CustomProxy | Omit = omit,
         exclude_selectors: Optional[SequenceNotStr[str]] | Omit = omit,
         exclude_url_regex: str | Omit = omit,
         follow_subdomains: bool | Omit = omit,
@@ -3012,6 +3026,9 @@ class AsyncWebResource(AsyncAPIResource):
           url: Start URL, including `http://` or `https://`.
 
           country: Country to fetch from, as an ISO 3166-1 alpha-2 code.
+
+          custom_proxy: Your own HTTP proxy. Pages are fetched only through it and skip the cache.
+              Cannot be combined with `country`.
 
           exclude_selectors: Remove elements matching these CSS selectors. Overrides `includeSelectors`.
 
@@ -3088,6 +3105,7 @@ class AsyncWebResource(AsyncAPIResource):
                 {
                     "url": url,
                     "country": country,
+                    "custom_proxy": custom_proxy,
                     "exclude_selectors": exclude_selectors,
                     "exclude_url_regex": exclude_url_regex,
                     "follow_subdomains": follow_subdomains,

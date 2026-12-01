@@ -573,7 +573,7 @@ SharedParamsAction: TypeAlias = Union[
 class SharedParamsCustomProxy(TypedDict, total=False):
     """Your own HTTP proxy.
 
-    The page is fetched only through it and skips the cache. Not supported in batches, and cannot be combined with `country`, `profile`, `productParams.dedupeImages`, or prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
+    The page is fetched only through it and skips the cache. Cannot be combined with `country`, `profile`, `productParams.dedupeImages`, or prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
     """
 
     host: Required[str]
@@ -671,10 +671,9 @@ class SharedParams(TypedDict, total=False):
     custom_proxy: Annotated[SharedParamsCustomProxy, PropertyInfo(alias="customProxy")]
     """Your own HTTP proxy.
 
-    The page is fetched only through it and skips the cache. Not supported in
-    batches, and cannot be combined with `country`, `profile`,
-    `productParams.dedupeImages`, or prebuilt parsers other than `emails`,
-    `phone-numbers`, and `links`.
+    The page is fetched only through it and skips the cache. Cannot be combined with
+    `country`, `profile`, `productParams.dedupeImages`, or prebuilt parsers other
+    than `emails`, `phone-numbers`, and `links`.
     """
 
     dismiss_cookies: Annotated[bool, PropertyInfo(alias="dismissCookies")]

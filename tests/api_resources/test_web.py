@@ -192,6 +192,12 @@ class TestWeb:
     def test_method_map_urls_with_all_params(self, client: ContextDev) -> None:
         web = client.web.map_urls(
             domain="stripe.com",
+            custom_proxy={
+                "host": "host",
+                "port": 1,
+                "password": "x",
+                "username": "x",
+            },
             exclude_url_regex="/tag/|/author/",
             headers={"foo": "J!"},
             include_subdomains=True,
@@ -532,6 +538,12 @@ class TestWeb:
         web = client.web.web_crawl_md(
             url="https://example.com",
             country="de",
+            custom_proxy={
+                "host": "host",
+                "port": 1,
+                "password": "x",
+                "username": "x",
+            },
             exclude_selectors=["x"],
             exclude_url_regex="/tag/|/author/",
             follow_subdomains=True,
@@ -763,6 +775,12 @@ class TestAsyncWeb:
     async def test_method_map_urls_with_all_params(self, async_client: AsyncContextDev) -> None:
         web = await async_client.web.map_urls(
             domain="stripe.com",
+            custom_proxy={
+                "host": "host",
+                "port": 1,
+                "password": "x",
+                "username": "x",
+            },
             exclude_url_regex="/tag/|/author/",
             headers={"foo": "J!"},
             include_subdomains=True,
@@ -1103,6 +1121,12 @@ class TestAsyncWeb:
         web = await async_client.web.web_crawl_md(
             url="https://example.com",
             country="de",
+            custom_proxy={
+                "host": "host",
+                "port": 1,
+                "password": "x",
+                "username": "x",
+            },
             exclude_selectors=["x"],
             exclude_url_regex="/tag/|/author/",
             follow_subdomains=True,

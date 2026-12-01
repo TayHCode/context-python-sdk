@@ -8,7 +8,7 @@ from typing_extensions import Literal, Required, Annotated, TypedDict
 from .._types import SequenceNotStr
 from .._utils import PropertyInfo
 
-__all__ = ["WebWebCrawlMdParams", "Pdf", "TimeoutOpts"]
+__all__ = ["WebWebCrawlMdParams", "CustomProxy", "Pdf", "TimeoutOpts"]
 
 
 class WebWebCrawlMdParams(TypedDict, total=False):
@@ -223,6 +223,13 @@ class WebWebCrawlMdParams(TypedDict, total=False):
     ]
     """Country to fetch from, as an ISO 3166-1 alpha-2 code."""
 
+    custom_proxy: Annotated[CustomProxy, PropertyInfo(alias="customProxy")]
+    """Your own HTTP proxy.
+
+    Pages are fetched only through it and skip the cache. Cannot be combined with
+    `country`.
+    """
+
     exclude_selectors: Annotated[Optional[SequenceNotStr[str]], PropertyInfo(alias="excludeSelectors")]
     """Remove elements matching these CSS selectors. Overrides `includeSelectors`."""
 
@@ -337,6 +344,25 @@ class WebWebCrawlMdParams(TypedDict, total=False):
 
     Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
     """
+
+
+class CustomProxy(TypedDict, total=False):
+    """Your own HTTP proxy.
+
+    Pages are fetched only through it and skip the cache. Cannot be combined with `country`.
+    """
+
+    host: Required[str]
+    """Public hostname or IPv4 address of the proxy, without protocol or port."""
+
+    port: Required[int]
+    """Port the proxy listens on, from 1 to 65535."""
+
+    password: str
+    """Password for proxy authentication, if it needs one."""
+
+    username: str
+    """Username for proxy authentication, if it needs one."""
 
 
 class Pdf(TypedDict, total=False):

@@ -8,12 +8,15 @@ from typing_extensions import Literal, Required, Annotated, TypedDict
 from .._types import SequenceNotStr
 from .._utils import PropertyInfo
 
-__all__ = ["WebMapURLsParams", "TimeoutOpts"]
+__all__ = ["WebMapURLsParams", "CustomProxy", "TimeoutOpts"]
 
 
 class WebMapURLsParams(TypedDict, total=False):
     domain: Required[str]
     """Domain to map, such as `stripe.com`."""
+
+    custom_proxy: Annotated[CustomProxy, PropertyInfo(alias="customProxy")]
+    """Your own HTTP proxy. The site is fetched only through it and skips the cache."""
 
     exclude_url_regex: Annotated[str, PropertyInfo(alias="excludeUrlRegex")]
     """Leave out URLs matching this regex, even when they match `urlRegex`."""
@@ -60,6 +63,22 @@ class WebMapURLsParams(TypedDict, total=False):
 
     Returns 403 `ZDR_NOT_ENABLED` unless your organization has ZDR.
     """
+
+
+class CustomProxy(TypedDict, total=False):
+    """Your own HTTP proxy. The site is fetched only through it and skips the cache."""
+
+    host: Required[str]
+    """Public hostname or IPv4 address of the proxy, without protocol or port."""
+
+    port: Required[int]
+    """Port the proxy listens on, from 1 to 65535."""
+
+    password: str
+    """Password for proxy authentication, if it needs one."""
+
+    username: str
+    """Username for proxy authentication, if it needs one."""
 
 
 class TimeoutOpts(TypedDict, total=False):

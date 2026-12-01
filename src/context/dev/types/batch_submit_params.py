@@ -674,7 +674,7 @@ InputScrapeDataBatchUnifiedScrapeDataSharedParamsAction: TypeAlias = Union[
 class InputScrapeDataBatchUnifiedScrapeDataSharedParamsCustomProxy(TypedDict, total=False):
     """Your own HTTP proxy.
 
-    The page is fetched only through it and skips the cache. Not supported in batches, and cannot be combined with `country`, `profile`, `productParams.dedupeImages`, or prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
+    The page is fetched only through it and skips the cache. Cannot be combined with `country`, `profile`, `productParams.dedupeImages`, or prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
     """
 
     host: Required[str]
@@ -777,10 +777,9 @@ class InputScrapeDataBatchUnifiedScrapeDataSharedParams(TypedDict, total=False):
     ]
     """Your own HTTP proxy.
 
-    The page is fetched only through it and skips the cache. Not supported in
-    batches, and cannot be combined with `country`, `profile`,
-    `productParams.dedupeImages`, or prebuilt parsers other than `emails`,
-    `phone-numbers`, and `links`.
+    The page is fetched only through it and skips the cache. Cannot be combined with
+    `country`, `profile`, `productParams.dedupeImages`, or prebuilt parsers other
+    than `emails`, `phone-numbers`, and `links`.
     """
 
     dismiss_cookies: Annotated[bool, PropertyInfo(alias="dismissCookies")]
@@ -2328,7 +2327,7 @@ InputCrawlDataBatchUnifiedCrawlDataSharedParamsAction: TypeAlias = Union[
 class InputCrawlDataBatchUnifiedCrawlDataSharedParamsCustomProxy(TypedDict, total=False):
     """Your own HTTP proxy.
 
-    The page is fetched only through it and skips the cache. Not supported in batches, and cannot be combined with `country`, `profile`, `productParams.dedupeImages`, or prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
+    The page is fetched only through it and skips the cache. Cannot be combined with `country`, `profile`, `productParams.dedupeImages`, or prebuilt parsers other than `emails`, `phone-numbers`, and `links`.
     """
 
     host: Required[str]
@@ -2431,10 +2430,9 @@ class InputCrawlDataBatchUnifiedCrawlDataSharedParams(TypedDict, total=False):
     ]
     """Your own HTTP proxy.
 
-    The page is fetched only through it and skips the cache. Not supported in
-    batches, and cannot be combined with `country`, `profile`,
-    `productParams.dedupeImages`, or prebuilt parsers other than `emails`,
-    `phone-numbers`, and `links`.
+    The page is fetched only through it and skips the cache. Cannot be combined with
+    `country`, `profile`, `productParams.dedupeImages`, or prebuilt parsers other
+    than `emails`, `phone-numbers`, and `links`.
     """
 
     dismiss_cookies: Annotated[bool, PropertyInfo(alias="dismissCookies")]
