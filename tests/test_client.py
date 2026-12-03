@@ -23,7 +23,7 @@ from context.dev import ContextDev, AsyncContextDev, APIResponseValidationError
 from context.dev._types import Omit
 from context.dev._utils import asyncify
 from context.dev._models import BaseModel, FinalRequestOptions
-from context.dev._exceptions import APIStatusError, APITimeoutError, ContextDevError, APIResponseValidationError
+from context.dev._exceptions import APIStatusError, APITimeoutError, APIResponseValidationError
 from context.dev._base_client import (
     DEFAULT_TIMEOUT,
     HTTPX_DEFAULT_TIMEOUT,
@@ -404,10 +404,10 @@ class TestContextDev:
         request = client._build_request(FinalRequestOptions(method="get", url="/foo"))
         assert request.headers.get("Authorization") == f"Bearer {api_key}"
 
-        with pytest.raises(ContextDevError):
-            with update_env(**{"CONTEXT_DEV_API_KEY": Omit()}):
-                client2 = ContextDev(base_url=base_url, api_key=None, _strict_response_validation=True)
-            _ = client2
+        with update_env(**{"CONTEXT_DEV_API_KEY": Omit()}):
+            client2 = ContextDev(base_url=base_url, api_key=None, _strict_response_validation=True)
+
+        client2._build_request(FinalRequestOptions(method="get", url="/foo"))
 
     def test_default_query_option(self) -> None:
         client = ContextDev(
@@ -1331,10 +1331,10 @@ class TestAsyncContextDev:
         request = client._build_request(FinalRequestOptions(method="get", url="/foo"))
         assert request.headers.get("Authorization") == f"Bearer {api_key}"
 
-        with pytest.raises(ContextDevError):
-            with update_env(**{"CONTEXT_DEV_API_KEY": Omit()}):
-                client2 = AsyncContextDev(base_url=base_url, api_key=None, _strict_response_validation=True)
-            _ = client2
+        with update_env(**{"CONTEXT_DEV_API_KEY": Omit()}):
+            client2 = AsyncContextDev(base_url=base_url, api_key=None, _strict_response_validation=True)
+
+        client2._build_request(FinalRequestOptions(method="get", url="/foo"))
 
     async def test_default_query_option(self) -> None:
         client = AsyncContextDev(
