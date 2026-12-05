@@ -276,7 +276,7 @@ class BaselineMonitorsExtractBaseline(BaseModel):
     """
 
     captured_at: datetime
-    """When the baseline was last captured or updated."""
+    """When `data` was last extracted."""
 
     data: object
     """Latest extracted data, matching the target's `schema`.
