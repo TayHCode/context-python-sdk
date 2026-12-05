@@ -380,8 +380,8 @@ class WebResource(SyncAPIResource):
     def scrape(
         self,
         *,
-        formats: web_scrape_params.Formats,
         url: str,
+        formats: web_scrape_params.Formats | Omit = omit,
         highlights_params: web_scrape_params.HighlightsParams | Omit = omit,
         image_params: web_scrape_params.ImageParams | Omit = omit,
         json_params: web_scrape_params.JsonParams | Omit = omit,
@@ -408,10 +408,14 @@ class WebResource(SyncAPIResource):
         the outputs in `formats`; each one succeeds or fails on its own. Handles PDF,
         Word, Excel, PowerPoint, and 40 other file formats.
 
-        Args:
-          formats: Outputs to return. Set at least one to `true`.
+        Basic Markdown and HTML scrapes also work without an API key, with rate limits.
+        Other outputs and options need an API key.
 
+        Args:
           url: Public HTTP or HTTPS URL to scrape.
+
+          formats: Outputs to return. Set at least one to `true`. Defaults to Markdown only
+              (`{ "markdown": true }`) when omitted.
 
           highlights_params: Query for the `highlights` output. Required when `formats.highlights` is `true`,
               and allowed only then.
@@ -459,8 +463,8 @@ class WebResource(SyncAPIResource):
             "/web/scrape",
             body=maybe_transform(
                 {
-                    "formats": formats,
                     "url": url,
+                    "formats": formats,
                     "highlights_params": highlights_params,
                     "image_params": image_params,
                     "json_params": json_params,
@@ -1154,6 +1158,9 @@ class WebResource(SyncAPIResource):
         Search the web and get ranked results, with optional page Markdown or
         query-relevant passages for each one. Supports search operators and filters for
         domain, freshness, country, and language.
+
+        Basic searches also work without an API key, with rate limits. Markdown and
+        highlights need an API key.
 
         Args:
           query: Search query. Accepts natural language and search operators such as `site:`,
@@ -1929,8 +1936,8 @@ class AsyncWebResource(AsyncAPIResource):
     async def scrape(
         self,
         *,
-        formats: web_scrape_params.Formats,
         url: str,
+        formats: web_scrape_params.Formats | Omit = omit,
         highlights_params: web_scrape_params.HighlightsParams | Omit = omit,
         image_params: web_scrape_params.ImageParams | Omit = omit,
         json_params: web_scrape_params.JsonParams | Omit = omit,
@@ -1957,10 +1964,14 @@ class AsyncWebResource(AsyncAPIResource):
         the outputs in `formats`; each one succeeds or fails on its own. Handles PDF,
         Word, Excel, PowerPoint, and 40 other file formats.
 
-        Args:
-          formats: Outputs to return. Set at least one to `true`.
+        Basic Markdown and HTML scrapes also work without an API key, with rate limits.
+        Other outputs and options need an API key.
 
+        Args:
           url: Public HTTP or HTTPS URL to scrape.
+
+          formats: Outputs to return. Set at least one to `true`. Defaults to Markdown only
+              (`{ "markdown": true }`) when omitted.
 
           highlights_params: Query for the `highlights` output. Required when `formats.highlights` is `true`,
               and allowed only then.
@@ -2008,8 +2019,8 @@ class AsyncWebResource(AsyncAPIResource):
             "/web/scrape",
             body=await async_maybe_transform(
                 {
-                    "formats": formats,
                     "url": url,
+                    "formats": formats,
                     "highlights_params": highlights_params,
                     "image_params": image_params,
                     "json_params": json_params,
@@ -2703,6 +2714,9 @@ class AsyncWebResource(AsyncAPIResource):
         Search the web and get ranked results, with optional page Markdown or
         query-relevant passages for each one. Supports search operators and filters for
         domain, freshness, country, and language.
+
+        Basic searches also work without an API key, with rate limits. Markdown and
+        highlights need an API key.
 
         Args:
           query: Search query. Accepts natural language and search operators such as `site:`,

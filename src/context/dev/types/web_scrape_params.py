@@ -43,11 +43,15 @@ __all__ = [
 
 
 class WebScrapeParams(TypedDict, total=False):
-    formats: Required[Formats]
-    """Outputs to return. Set at least one to `true`."""
-
     url: Required[str]
     """Public HTTP or HTTPS URL to scrape."""
+
+    formats: Formats
+    """Outputs to return.
+
+    Set at least one to `true`. Defaults to Markdown only (`{ "markdown": true }`)
+    when omitted.
+    """
 
     highlights_params: Annotated[HighlightsParams, PropertyInfo(alias="highlightsParams")]
     """Query for the `highlights` output.
@@ -113,7 +117,10 @@ class WebScrapeParams(TypedDict, total=False):
 
 
 class Formats(TypedDict, total=False):
-    """Outputs to return. Set at least one to `true`."""
+    """Outputs to return.
+
+    Set at least one to `true`. Defaults to Markdown only (`{ "markdown": true }`) when omitted.
+    """
 
     bytes: bool
     """Return the original HTTP response body."""

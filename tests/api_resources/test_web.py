@@ -245,7 +245,6 @@ class TestWeb:
     @parametrize
     def test_method_scrape(self, client: ContextDev) -> None:
         web = client.web.scrape(
-            formats={},
             url="https://example.com",
         )
         assert_matches_type(WebScrapeResponse, web, path=["response"])
@@ -254,6 +253,7 @@ class TestWeb:
     @parametrize
     def test_method_scrape_with_all_params(self, client: ContextDev) -> None:
         web = client.web.scrape(
+            url="https://example.com",
             formats={
                 "bytes": True,
                 "highlights": True,
@@ -265,7 +265,6 @@ class TestWeb:
                 "product": True,
                 "screenshot": True,
             },
-            url="https://example.com",
             highlights_params={
                 "query": "x",
                 "max_characters": 100,
@@ -364,7 +363,6 @@ class TestWeb:
     @parametrize
     def test_raw_response_scrape(self, client: ContextDev) -> None:
         response = client.web.with_raw_response.scrape(
-            formats={},
             url="https://example.com",
         )
 
@@ -377,7 +375,6 @@ class TestWeb:
     @parametrize
     def test_streaming_response_scrape(self, client: ContextDev) -> None:
         with client.web.with_streaming_response.scrape(
-            formats={},
             url="https://example.com",
         ) as response:
             assert not response.is_closed
@@ -828,7 +825,6 @@ class TestAsyncWeb:
     @parametrize
     async def test_method_scrape(self, async_client: AsyncContextDev) -> None:
         web = await async_client.web.scrape(
-            formats={},
             url="https://example.com",
         )
         assert_matches_type(WebScrapeResponse, web, path=["response"])
@@ -837,6 +833,7 @@ class TestAsyncWeb:
     @parametrize
     async def test_method_scrape_with_all_params(self, async_client: AsyncContextDev) -> None:
         web = await async_client.web.scrape(
+            url="https://example.com",
             formats={
                 "bytes": True,
                 "highlights": True,
@@ -848,7 +845,6 @@ class TestAsyncWeb:
                 "product": True,
                 "screenshot": True,
             },
-            url="https://example.com",
             highlights_params={
                 "query": "x",
                 "max_characters": 100,
@@ -947,7 +943,6 @@ class TestAsyncWeb:
     @parametrize
     async def test_raw_response_scrape(self, async_client: AsyncContextDev) -> None:
         response = await async_client.web.with_raw_response.scrape(
-            formats={},
             url="https://example.com",
         )
 
@@ -960,7 +955,6 @@ class TestAsyncWeb:
     @parametrize
     async def test_streaming_response_scrape(self, async_client: AsyncContextDev) -> None:
         async with async_client.web.with_streaming_response.scrape(
-            formats={},
             url="https://example.com",
         ) as response:
             assert not response.is_closed
