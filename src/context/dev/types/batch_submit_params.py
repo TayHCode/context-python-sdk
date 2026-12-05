@@ -555,10 +555,10 @@ class InputScrapeDataBatchUnifiedScrapeDataParseParamsPrebuiltParser(TypedDict, 
     """
 
     sort: Literal["newest", "oldest", "relevant", "highest", "lowest"]
-    """Order of `data.reviews` for `google-maps-reviews`.
+    """Order of `data.reviews` for `google-maps-reviews`, default `newest`.
 
     `newest`, `relevant`, `highest`, and `lowest` use the same orders as Google
-    Maps; `oldest` returns the earliest reviews first.
+    Maps; `oldest` returns the earliest reviews first. Only this parser accepts it.
     """
 
 
@@ -2208,10 +2208,10 @@ class InputCrawlDataBatchUnifiedCrawlDataParseParamsPrebuiltParser(TypedDict, to
     """
 
     sort: Literal["newest", "oldest", "relevant", "highest", "lowest"]
-    """Order of `data.reviews` for `google-maps-reviews`.
+    """Order of `data.reviews` for `google-maps-reviews`, default `newest`.
 
     `newest`, `relevant`, `highest`, and `lowest` use the same orders as Google
-    Maps; `oldest` returns the earliest reviews first.
+    Maps; `oldest` returns the earliest reviews first. Only this parser accepts it.
     """
 
 
