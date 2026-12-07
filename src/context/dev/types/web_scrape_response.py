@@ -342,8 +342,6 @@ class Parsed(BaseModel):
         "yelp-search",
         "yelp-reviews",
         "tripadvisor-reviews",
-        "car-rental-availability",
-        "car-rental-locations",
         "emails",
         "phone-numbers",
         "links",
