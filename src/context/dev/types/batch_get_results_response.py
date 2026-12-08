@@ -32,6 +32,7 @@ __all__ = [
     "DataOkResultProductDataProductVariant",
     "DataOkResultProfile",
     "DataOkResultScreenshot",
+    "DataOkResultActionsApplied",
     "DataOkResultKeyMetadata",
     "DataError",
     "DataErrorResult",
@@ -54,6 +55,7 @@ __all__ = [
     "DataErrorResultProductDataProductVariant",
     "DataErrorResultProfile",
     "DataErrorResultScreenshot",
+    "DataErrorResultActionsApplied",
     "DataErrorResultKeyMetadata",
     "KeyMetadata",
 ]
@@ -538,6 +540,27 @@ class DataOkResultScreenshot(BaseModel):
     """Human-readable explanation of the error and how to resolve it."""
 
 
+class DataOkResultActionsApplied(BaseModel):
+    instruction: str
+
+    status: Literal["applied", "failed", "skipped"]
+    """`applied`: the requested page state was visibly verified.
+
+    `failed`: it was not verified. `skipped`: it was not attempted.
+    """
+
+    completion_evidence: Optional[str] = FieldInfo(alias="completionEvidence", default=None)
+    """Visible page evidence used to verify an applied action."""
+
+    duration_ms: Optional[float] = FieldInfo(alias="durationMs", default=None)
+
+    error: Optional[str] = None
+
+    method: Optional[str] = None
+
+    target_description: Optional[str] = FieldInfo(alias="targetDescription", default=None)
+
+
 class DataOkResultKeyMetadata(BaseModel):
     """Credits this request used and your remaining balance."""
 
@@ -605,6 +628,13 @@ class DataOkResult(BaseModel):
     """Final URL after redirects and browser actions.
 
     When the site blocks the request, the URL the request reached before the block.
+    """
+
+    actions_applied: Optional[List[DataOkResultActionsApplied]] = FieldInfo(alias="actionsApplied", default=None)
+    """One outcome per action in `sharedParams.actions`, in request order.
+
+    Present when actions ran. When any action is not `applied`, every requested
+    output fails with `ACTION_FAILED` and the request is not billed.
     """
 
     is_partial: Optional[Literal[True]] = FieldInfo(alias="isPartial", default=None)
@@ -1127,6 +1157,27 @@ class DataErrorResultScreenshot(BaseModel):
     """Human-readable explanation of the error and how to resolve it."""
 
 
+class DataErrorResultActionsApplied(BaseModel):
+    instruction: str
+
+    status: Literal["applied", "failed", "skipped"]
+    """`applied`: the requested page state was visibly verified.
+
+    `failed`: it was not verified. `skipped`: it was not attempted.
+    """
+
+    completion_evidence: Optional[str] = FieldInfo(alias="completionEvidence", default=None)
+    """Visible page evidence used to verify an applied action."""
+
+    duration_ms: Optional[float] = FieldInfo(alias="durationMs", default=None)
+
+    error: Optional[str] = None
+
+    method: Optional[str] = None
+
+    target_description: Optional[str] = FieldInfo(alias="targetDescription", default=None)
+
+
 class DataErrorResultKeyMetadata(BaseModel):
     """Credits this request used and your remaining balance."""
 
@@ -1197,6 +1248,13 @@ class DataErrorResult(BaseModel):
     """Final URL after redirects and browser actions.
 
     When the site blocks the request, the URL the request reached before the block.
+    """
+
+    actions_applied: Optional[List[DataErrorResultActionsApplied]] = FieldInfo(alias="actionsApplied", default=None)
+    """One outcome per action in `sharedParams.actions`, in request order.
+
+    Present when actions ran. When any action is not `applied`, every requested
+    output fails with `ACTION_FAILED` and the request is not billed.
     """
 
     is_partial: Optional[Literal[True]] = FieldInfo(alias="isPartial", default=None)
